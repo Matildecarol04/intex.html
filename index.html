@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Meta and SEO -->
+  <meta charset="UTF-8" />
+  <title>Lisbon Coastal Adventures | Surf & Hike Experiences</title>
+  <meta name="description" content="Book unforgettable surf lessons and coastal hikes in Lisbon. Small groups, easy booking, and authentic local guides." />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Lisbon Coastal Adventures | Surf & Hike Experiences" />
+  <meta property="og:description" content="Join small-group surf lessons and coastal hikes in Lisbon. Easy booking and epic memories." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.lisboncoastaladventures.com/" />
+  <link rel="canonical" href="https://www.lisboncoastaladventures.com/" />
+
+  <!-- Performance: preconnect to image CDNs -->
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin>
+
+  <style>
+    :root {
+      --bg: #0f172a;            /* Deep navy */
+      --bg-alt: #0b1223;
+      --surface: #111827;       /* Dark surface */
+      --card: #131a2b;
+      --primary: #38bdf8;       /* Sky blue */
+      --primary-contrast: #032b3b;
+      --text: #f9fafb;          /* Very light text */
+      --muted: #cbd5e1;         /* Muted text */
+      --accent: #22d3ee;        /* Cyan accent */
+      --focus: #f0abfc;         /* Visible focus color */
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+      --shadow-soft: 0 8px 20px rgba(0,0,0,0.25);
+      --maxw: 1100px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, "Noto Sans";
+      background: radial-gradient(1200px 600px at 20% 10%, #0c1530 0%, var(--bg) 50%, var(--bg-alt) 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    img, svg { display: block; max-width: 100%; height: auto; }
+    a { color: var(--accent); text-decoration: none; }
+    a:focus-visible, button:focus-visible, select:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    /* Skip link for keyboard users */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    .skip-link {
+      position: absolute; left: -999px; top: -999px;
+    }
+    .skip-link:focus {
+      left: 12px; top: 12px; z-index: 10000;
+      background: #000; color: #fff; padding: 8px 12px; border-radius: 8px;
+    }
+
+    /* Sticky header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: saturate(1.3) blur(8px);
+      background: linear-gradient(180deg, rgba(10,16,30,0.90), rgba(10,16,30,0.75));
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+    .nav {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      gap: 12px;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.2px; }
+    .nav-links {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--text); opacity: 0.9; padding: 8px 10px; border-radius: 10px;
+    }
+    .nav-links a:hover { opacity: 1; background: rgba(148,163,184,0.12); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(148,163,184,0.20);
+      background: linear-gradient(180deg, rgba(17,24,39,0.8), rgba(17,24,39,0.6));
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-soft); }
+    .btn-primary {
+      background: linear-gradient(180deg, var(--accent), var(--primary));
+      color: #041116;
+      border: 1px solid rgba(56,189,248,0.7);
+    }
+    .lang-toggle {
+      background: transparent;
+      border: 1px solid rgba(148,163,184,0.35);
+      color: var(--text);
+    }
+
+    /* Hero section */
+    .hero {
+      max-width: var(--maxw);
+      margin: 24px auto 0;
+      padding: 32px 20px 40px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .hero-card {
+      background: linear-gradient(180deg, rgba(19,26,43,0.95), rgba(19,26,43,0.85));
+      border: 1px solid rgba(148,163,184,0.2);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      background: rgba(148,163,184,0.12);
+      border: 1px solid rgba(148,163,184,0.22);
+      padding: 6px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin: 0 0 10px; letter-spacing: 0.2px; }
+    .hero-lede { margin: 0 0 18px; color: var(--muted); font-size: clamp(1rem, 2.2vw, 1.125rem); }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.9rem; color: #04222b; background: #7dd3fc;
+      border: 1px solid rgba(56,189,248,0.6); padding: 8px 12px; border-radius: 10px;
+    }
+
+    .hero-visual {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(148,163,184,0.22);
+      background: radial-gradient(120% 100% at 80% 0%, rgba(34,211,238,0.2), rgba(56,189,248,0.08) 50%, transparent 100%),
+                  linear-gradient(180deg, rgba(19,26,43,0.9), rgba(11,18,35,0.8));
+      min-height: 280px;
+    }
+    .hero-visual .caption {
+      position: absolute; bottom: 12px; left: 12px;
+      background: rgba(3, 17, 26, 0.65);
+      padding: 10px 12px; border-radius: 10px;
+      border: 1px solid rgba(148,163,184,0.25);
+      font-size: 0.93rem;
+    }
+
+    /* Sections */
+    section { max-width: var(--maxw); margin: 0 auto; padding: 32px 20px; }
+    .section-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    h2 { font-size: clamp(1.3rem, 2.2vw, 1.6rem); margin: 0; }
+    .section-subtitle { color: var(--muted); margin: 6px 0 0; font-size: 0.98rem; }
+
+    /* Cards grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(19,26,43,0.95), rgba(19,26,43,0.85));
+      border: 1px solid rgba(148,163,184,0.2);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+    }
+    .card img { width: 100%; height: auto; display: block; }
+    .card-content { padding: 16px; display: grid; gap: 10px; }
+    .card h3 { margin: 0; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); }
+    .cta-row { margin-top: 6px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 10px; font-size: 0.85rem; border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.25);
+      background: rgba(148,163,184,0.12);
+      color: var(--text);
+    }
+
+    /* Quiz */
+    .quiz { display: grid; gap: 16px; background: var(--surface); border: 1px solid rgba(148,163,184,0.2); border-radius: var(--radius); padding: 18px; }
+    .quiz label { display: flex; align-items: center; gap: 8px; }
+    .quiz .choices { display: grid; grid-template-columns: repeat(2, minmax(140px, 1fr)); gap: 10px; }
+    .quiz-result { padding: 12px; border-radius: 12px; background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.3); display: none; }
+
+    /* Map */
+    .map-embed {
+      border: 0; width: 100%; height: 320px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      outline: 1px solid rgba(148,163,184,0.2);
+    }
+
+    /* UGC */
+    .ugc { display: grid; gap: 16px; background: var(--surface); border: 1px solid rgba(148,163,184,0.2); border-radius: var(--radius); padding: 18px; }
+    .ugc-grid { display: grid; gap: 12px; grid-template-columns: repeat(4, 1fr); }
+    .ugc-item { border-radius: 12px; overflow: hidden; border: 1px solid rgba(148,163,184,0.22); aspect-ratio: 1; }
+    .ugc-item img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Footer */
+    footer {
+      padding: 30px 20px 50px;
+      border-top: 1px solid rgba(148,163,184,0.18);
+      background: linear-gradient(180deg, rgba(10,16,30,0.65), rgba(10,16,30,0.85));
+      color: var(--muted);
+    }
+    .footer-inner { max-width: var(--maxw); margin: 0 auto; display: grid; gap: 10px; }
+    .credits a { color: var(--accent); }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .grid { grid-template-columns: 1fr; }
+      .nav { grid-template-columns: auto auto auto; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Accessible skip link -->
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- Sticky header -->
+  <header role="banner" aria-label="Primary">
+    <div class="nav">
+      <div class="brand" id="brand" data-i18n="brand">Lisbon Coastal Adventures</div>
+      <nav class="nav-links" aria-label="On-page">
+        <a href="#experiences" data-i18n="navExperiences">Experiences</a>
+        <a href="#quiz" data-i18n="navQuiz">Quiz</a>
+        <a href="#map" data-i18n="navMap">Map</a>
+        <a href="#ugc" data-i18n="navUGC">Participate</a>
+      </nav>
+      <button id="langToggle" class="btn lang-toggle" aria-label="Toggle language">PT</button>
+      <a class="btn btn-primary" href="#book" aria-label="Book now" data-i18n="ctaBook">Book now</a>
+    </div>
+  </header>
+
+  <main id="main" role="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-card">
+        <span class="eyebrow" id="hero-eyebrow" data-i18n="heroEyebrow">🌊 Small groups • Local guides • Easy booking</span>
+        <h1 id="hero-title" data-i18n="heroTitle">Ride the waves. Hike the cliffs. Make Lisbon yours.</h1>
+        <p class="hero-lede" id="hero-lede" data-i18n="heroText">Unforgettable surf lessons and coastal hikes, designed for 18–30 international travellers. Book in minutes, meet new friends, and collect moments worth sharing.</p>
+        <div class="hero-actions">
+          <a href="#experiences" class="btn btn-primary" aria-label="Explore experiences" data-i18n="ctaExplore">Explore experiences</a>
+          <a href="#quiz" class="btn" aria-label="Take the trip vibe quiz" data-i18n="ctaFindVibe">Find your vibe</a>
+          <span class="hero-badge" aria-label="Free cancellation" data-i18n="heroBadge">✅ Free cancellation up to 24h</span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="caption" data-i18n="heroCaption">Sunrise sessions • Sunset hikes</div>
+      </div>
+    </section>
+
+    <!-- Experiences -->
+    <section id="experiences" aria-labelledby="exp-title">
+      <div class="section-header">
+        <div>
+          <h2 id="exp-title" data-i18n="expTitle">Top experiences</h2>
+          <p class="section-subtitle" data-i18n="expSubtitle">Pick your adventure. All equipment included. No prior experience needed.</p>
+        </div>
+        <a href="#book" class="btn btn-primary" aria-label="Book your spot" data-i18n="ctaBookSpot">Book your spot</a>
+      </div>
+
+      <div class="grid">
+        <!-- Card 1 -->
+        <article class="card" id="card1" aria-label="Beginner surf lesson">
+          <img
+            src="https://images.pexels.com/photos/416676/pexels-photo-416676.jpeg?w=800&auto=format&fit=crop&q=70"
+            alt="Surf instructor teaching a beginner at Carcavelos beach, Lisbon"
+            loading="lazy" width="800" height="533">
+          <div class="card-content">
+            <h3 data-i18n="card1Title">Beginner Surf Lesson</h3>
+            <p data-i18n="card1Text">90 minutes at Carcavelos beach. Safe, fun, and perfect for first-timers.</p>
+            <div class="cta-row">
+              <span class="pill" data-i18n="card1Price">From €35</span>
+              <button class="btn btn-primary" aria-label="Book beginner surf lesson" data-i18n="ctaBook">Book now</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card" id="card2" aria-label="Sunset cliff hike">
+          <img
+            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop&q=70"
+            alt="Group hiking along Lisbon cliffs at sunset overlooking the Atlantic Ocean"
+            loading="lazy" width="800" height="533">
+          <div class="card-content">
+            <h3 data-i18n="card2Title">Sunset Cliff Hike</h3>
+            <p data-i18n="card2Text">Golden-hour views over the Atlantic with a friendly local guide.</p>
+            <div class="cta-row">
+              <span class="pill" data-i18n="card2Price">From €29</span>
+              <button class="btn btn-primary" aria-label="Book sunset cliff hike" data-i18n="ctaBook">Book now</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card" id="card3" aria-label="Surf & hike combo">
+          <img
+            src="https://images.unsplash.com/photo-1515879218367-8466d910aaa7?w=800&auto=format&fit=crop&q=70"
+            alt="Surfer walking along the shore and coastal trail in the background"
+            loading="lazy" width="800" height="533">
+          <div class="card-content">
+            <h3 data-i18n="card3Title">Surf + Hike Combo</h3>
+            <p data-i18n="card3Text">Best of both worlds in a half-day. All gear provided.</p>
+            <div class="cta-row">
+              <span class="pill" data-i18n="card3Price">From €59</span>
+              <button class="btn btn-primary" aria-label="Book surf and hike combo" data-i18n="ctaBook">Book now</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="card" id="card4" aria-label="Coastal photo walk">
+          <img
+            src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&auto=format&fit=crop&q=70"
+            alt="Traveller taking a photo at a coastal viewpoint near Lisbon"
+            loading="lazy" width="800" height="533">
+          <div class="card-content">
+            <h3 data-i18n="card4Title">Coastal Photo Walk</h3>
+            <p data-i18n="card4Text">Learn simple smartphone photo tips while exploring hidden viewpoints.</p>
+            <div class="cta-row">
+              <span class="pill" data-i18n="card4Price">From €19</span>
+              <button class="btn btn-primary" aria-label="Book coastal photo walk" data-i18n="ctaBook">Book now</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="card" id="card5" aria-label="Intermediate surf coaching">
+          <img
+            src="https://images.unsplash.com/photo-1500375592092-40ebea4b3c32?w=800&auto=format&fit=crop&q=70"
+            alt="Surfer practicing maneuvers with waves breaking behind"
+            loading="lazy" width="800" height="533">
+          <div class="card-content">
+            <h3 data-i18n="card5Title">Intermediate Surf Coaching</h3>
+            <p data-i18n="card5Text">Technique tune-up and confidence boost with video feedback.</p>
+            <div class="cta-row">
+              <span class="pill" data-i18n="card5Price">From €45</span>
+              <button class="btn btn-primary" aria-label="Book intermediate surf coaching" data-i18n="ctaBook">Book now</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="card" id="card6" aria-label="Wellness beach yoga">
+          <img
+            src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&auto=format&fit=crop&q=70"
+            alt="Morning beach yoga session with the ocean in the background"
+            loading="lazy" width="800" height="533">
+          <div class="card-content">
+            <h3 data-i18n="card6Title">Wellness Beach Yoga</h3>
+            <p data-i18n="card6Text">Morning flow class with ocean sounds and a gentle breeze.</p>
+            <div class="cta-row">
+              <span class="pill" data-i18n="card6Price">From €25</span>
+              <button class="btn btn-primary" aria-label="Book wellness beach yoga" data-i18n="ctaBook">Book now</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Mood Quiz -->
+    <section id="quiz" aria-labelledby="quiz-title">
+      <div class="section-header">
+        <div>
+          <h2 id="quiz-title" data-i18n="quizTitle">Find your mood</h2>
+          <p class="section-subtitle" data-i18n="quizSubtitle">Select 1–2 moods and we’ll recommend the perfect experience.</p>
+        </div>
+        <button class="btn" id="restartQuiz" aria-label="Restart quiz" data-i18n="quizRestart">Restart quiz</button>
+      </div>
+
+      <form class="quiz" id="quizForm" aria-describedby="quiz-desc">
+        <p id="quiz-desc" data-i18n="quizDesc">Choose your vibe:</p>
+        <div class="choices">
+          <label for="moodAdventure"><input type="checkbox" id="moodAdventure" name="mood" value="adventure"> <span data-i18n="moodAdventure">Adventure</span></label>
+          <label for="moodTradition"><input type="checkbox" id="moodTradition" name="mood" value="tradition"> <span data-i18n="moodTradition">Tradition</span></label>
+          <label for="moodSea"><input type="checkbox" id="moodSea" name="mood" value="sea"> <span data-i18n="moodSea">Sea view</span></label>
+          <label for="moodBudget"><input type="checkbox" id="moodBudget" name="mood" value="budget"> <span data-i18n="moodBudget">Budget</span></label>
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary" id="quizSubmit" data-i18n="quizSubmit">Get recommendation</button>
+        </div>
+        <div id="quizResult" class="quiz-result" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- Map -->
+    <section id="map" aria-labelledby="map-title">
+      <h2 id="map-title" data-i18n="mapTitle">Where we meet</h2>
+      <iframe class="map-embed" title="Google Map showing meeting point in Lisbon"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3111.7460794746107!2d-9.140739!3d38.713909!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd193382b9b1c8c1%3A0x4a8d9caa7f!2sPra%C3%A7a%20do%20Com%C3%A9rcio!5e0!3m2!1sen!2spt!4v1700000000000"
+        width="800" height="320" loading="lazy" style="border:0;" allowfullscreen
+        sandbox="allow-scripts allow-same-origin allow-popups"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </section>
+
+    <!-- UGC / Participate -->
+    <section id="ugc" aria-labelledby="ugc-title">
+      <h2 id="ugc-title" data-i18n="ugcTitle">Participate</h2>
+      <p data-i18n="ugcText">Share your adventure with <strong>#LisbonCoastalAdventures</strong> and get featured on our site.</p>
+      <div class="ugc-grid" aria-label="Community photos">
+        <div class="ugc-item">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&auto=format&fit=crop&q=70"
+               alt="Traveller sharing a sunset hike photo on a cliff near Lisbon"
+               loading="lazy" width="400" height="400">
+        </div>
+        <div class="ugc-item">
+          <img src="https://images.unsplash.com/photo-1500375592092-40ebea4b3c32?w=400&auto=format&fit=crop&q=70"
+               alt="Surf selfie with waves in the background"
+               loading="lazy" width="400" height="400">
+        </div>
+        <div class="ugc-item">
+          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=400&auto=format&fit=crop&q=70"
+               alt="Coastal viewpoint shot taken by a traveller"
+               loading="lazy" width="400" height="400">
+        </div>
+        <div class="ugc-item">
+          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&auto=format&fit=crop&q=70"
+               alt="Morning beach yoga pose with ocean horizon"
+               loading="lazy" width="400" height="400">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <p>&copy; 2025 Lisbon Coastal Adventures</p>
+      <p class="credits">
+        Image credits:
+        <a href="https://www.pexels.com/photo/416676/" target="_blank" rel="noopener noreferrer">Pexels</a>,
+        <a href="https://unsplash.com/photos/b723cf961d3e" target="_blank" rel="noopener noreferrer">Unsplash (sunset hike)</a>,
+        <a href="https://unsplash.com/photos/1515879218367-8466d910aaa7" target="_blank" rel="noopener noreferrer">Unsplash (combo)</a>,
+        <a href="https://unsplash.com/photos/3b5ec3a7fe05" target="_blank" rel="noopener noreferrer">Unsplash (photo walk)</a>,
+        <a href="https://unsplash.com/photos/1500375592092-40ebea4b3c32" target="_blank" rel="noopener noreferrer">Unsplash (coaching)</a>,
+        <a href="https://unsplash.com/photos/1518611012118-696072aa579a" target="_blank" rel="noopener noreferrer">Unsplash (yoga)</a>.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Cookie Consent Banner -->
+  <div id="cookie-consent" style="
+    position:fixed; bottom:0; left:0; right:0;
+    background:#111827; color:#f9fafb; padding:15px;
+    display:flex; gap:12px; justify-content:space-between; align-items:center;
+    font-size:0.9rem; z-index:9999;">
+    <span id="cookieText">This site uses a privacy‑friendly analytics tool. Do you consent to anonymous usage tracking?</span>
+    <div>
+      <button id="acceptCookies" class="btn btn-primary" style="margin-right:10px;">Accept</button>
+      <button id="declineCookies" class="btn">Decline</button>
+    </div>
+  </div>
+
+  <script>
+    /* i18n dictionary: EN and PT-PT */
+    const i18n = {
+      en: {
+        brand: "Lisbon Coastal Adventures",
+        navExperiences: "Experiences",
+        navQuiz: "Quiz",
+        navMap: "Map",
+        navUGC: "Participate",
+        ctaBook: "Book now",
+        ctaExplore: "Explore experiences",
+        ctaFindVibe: "Find your vibe",
+        heroEyebrow: "🌊 Small groups • Local guides • Easy booking",
+        heroTitle: "Ride the waves. Hike the cliffs. Make Lisbon yours.",
+        heroText: "Unforgettable surf lessons and coastal hikes, designed for 18–30 international travellers. Book in minutes, meet new friends, and collect moments worth sharing.",
+        heroBadge: "✅ Free cancellation up to 24h",
+        heroCaption: "Sunrise sessions • Sunset hikes",
+        expTitle: "Top experiences",
+        expSubtitle: "Pick your adventure. All equipment included. No prior experience needed.",
+        ctaBookSpot: "Book your spot",
+        card1Title: "Beginner Surf Lesson",
+        card1Text: "90 minutes at Carcavelos beach. Safe, fun, and perfect for first-timers.",
+        card1Price: "From €35",
+        card2Title: "Sunset Cliff Hike",
+        card2Text: "Golden-hour views over the Atlantic with a friendly local guide.",
+        card2Price: "From €29",
+        card3Title: "Surf + Hike Combo",
+        card3Text: "Best of both worlds in a half-day. All gear provided.",
+        card3Price: "From €59",
+        card4Title: "Coastal Photo Walk",
+        card4Text: "Learn simple smartphone photo tips while exploring hidden viewpoints.",
+        card4Price: "From €19",
+        card5Title: "Intermediate Surf Coaching",
+        card5Text: "Technique tune-up and confidence boost with video feedback.",
+        card5Price: "From €45",
+        card6Title: "Wellness Beach Yoga",
+        card6Text: "Morning flow class with ocean sounds and a gentle breeze.",
+        card6Price: "From €25",
+        quizTitle: "Find your mood",
+        quizSubtitle: "Select 1–2 moods and we’ll recommend the perfect experience.",
+        quizRestart: "Restart quiz",
+        quizDesc: "Choose your vibe:",
+        moodAdventure: "Adventure",
+        moodTradition: "Tradition",
+        moodSea: "Sea view",
+        moodBudget: "Budget",
+        quizSubmit: "Get recommendation",
+        mapTitle: "Where we meet",
+        ugcTitle: "Participate",
+        ugcText: "Share your adventure with #LisbonCoastalAdventures and get featured on our site.",
+      },
+      pt: {
+        brand: "Aventuras Costeiras de Lisboa",
+        navExperiences: "Experiências",
+        navQuiz: "Quiz",
+        navMap: "Mapa",
+        navUGC: "Participa",
+        ctaBook: "Reservar agora",
+        ctaExplore: "Ver experiências",
+        ctaFindVibe: "Descobre o teu mood",
+        heroEyebrow: "🌊 Grupos pequenos • Guias locais • Reserva fácil",
+        heroTitle: "Apanha as ondas. Caminha nas falésias. Vive Lisboa.",
+        heroText: "Aulas de surf e caminhadas costeiras inesquecíveis, pensadas para viajantes internacionais dos 18 aos 30 anos. Reserva em minutos, conhece novas pessoas e guarda memórias para sempre.",
+        heroBadge: "✅ Cancelamento gratuito até 24h",
+        heroCaption: "Sessões ao nascer do sol • Caminhadas ao pôr do sol",
+        expTitle: "Experiências em destaque",
+        expSubtitle: "Escolhe a tua aventura. Todo o equipamento incluído. Não é necessária experiência.",
+        ctaBookSpot: "Reserva o teu lugar",
+        card1Title: "Aula de Surf para Iniciantes",
+        card1Text: "90 minutos na praia de Carcavelos. Seguro, divertido e perfeito para principiantes.",
+        card1Price: "Desde 35€",
+        card2Title: "Caminhada ao Pôr do Sol",
+        card2Text: "Vistas douradas sobre o Atlântico com um guia local simpático.",
+        card2Price: "Desde 29€",
+        card3Title: "Pacote Surf + Caminhada",
+        card3Text: "O melhor dos dois mundos em meio-dia. Todo o material incluído.",
+        card3Price: "Desde 59€",
+        card4Title: "Passeio Fotográfico Costeiro",
+        card4Text: "Aprende truques simples de fotografia enquanto exploras miradouros escondidos.",
+        card4Price: "Desde 19€",
+        card5Title: "Coaching de Surf Intermédio",
+        card5Text: "Aperfeiçoa a técnica e ganha confiança com feedback em vídeo.",
+        card5Price: "Desde 45€",
+        card6Title: "Yoga na Praia",
+        card6Text: "Aula matinal com o som do oceano e uma brisa suave.",
+        card6Price: "Desde 25€",
+        quizTitle: "Descobre o teu mood",
+        quizSubtitle: "Seleciona 1–2 moods e recomendamos a experiência perfeita.",
+        quizRestart: "Reiniciar quiz",
+        quizDesc: "Escolhe o teu mood:",
+        moodAdventure: "Aventura",
+        moodTradition: "Tradição",
+        moodSea: "Vista mar",
+        moodBudget: "Budget",
+        quizSubmit: "Ver recomendação",
+        mapTitle: "Ponto de encontro",
+        ugcTitle: "Participa",
+        ugcText: "Partilha a tua aventura com #LisbonCoastalAdventures e aparece no nosso site.",
+      }
+    };
+
+    let currentLang = "en";
+
+    function updateLanguage(lang) {
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (i18n[lang][key]) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+      document.documentElement.lang = lang;
+      const toggleBtn = document.getElementById("langToggle");
+      if (toggleBtn) toggleBtn.textContent = lang === "en" ? "PT" : "EN";
+      currentLang = lang;
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      updateLanguage(currentLang === "en" ? "pt" : "en");
+    });
+
+    // Mood recommendations: handles single and pair selections
+    const moodMap = {
+      adventure: "card1",          // Beginner Surf Lesson
+      tradition: "card2",          // Sunset Cliff Hike
+      sea: "card3",                // Surf + Hike Combo
+      budget: "card4",             // Coastal Photo Walk
+      "adventure+sea": "card3",    // Combo fits adventure + sea
+      "adventure+budget": "card1", // Surf for thrill at good price
+      "sea+budget": "card4",       // Photo walk for views, low cost
+      "tradition+budget": "card2", // Hike is budget-friendly tradition
+      "tradition+sea": "card2"     // Hike with ocean vistas
+    };
+
+    function recommendFromMoods(selected) {
+      const resEl = document.getElementById("quizResult");
+      if (selected.length === 0) {
+        resEl.style.display = "block";
+        resEl.textContent = currentLang === "en" ? "Please select at least one mood." : "Seleciona pelo menos um mood.";
+        return;
+      }
+      const key = selected.slice(0,2).sort().join("+"); // normalize pair order
+      const single = selected[0];
+      const targetId = moodMap[key] || moodMap[single];
+      const card = document.getElementById(targetId);
+      const msg = currentLang === "en"
+        ? "Great choice! Scroll to your recommended experience."
+        : "Boa escolha! Desce até à experiência recomendada.";
+      resEl.style.display = "block";
+      resEl.textContent = msg;
+
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.style.outline = "3px solid var(--accent)";
+        card.style.outlineOffset = "3px";
+        setTimeout(() => { card.style.outline = ""; card.style.outlineOffset = ""; }, 3000);
+      }
+    }
+
+    document.getElementById("quizForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const checked = [...document.querySelectorAll("input[name='mood']:checked")].map(cb => cb.value);
+      recommendFromMoods(checked);
+    });
+
+    document.getElementById("restartQuiz").addEventListener("click", () => {
+      document.querySelectorAll("input[name='mood']").forEach(cb => cb.checked = false);
+      const resEl = document.getElementById("quizResult");
+      resEl.style.display = "none";
+      resEl.textContent = "";
+    });
+
+    // Initialize language
+    updateLanguage(currentLang);
+
+    /* Cookie consent + conditional analytics load */
+    const banner = document.getElementById('cookie-consent');
+    const acceptBtn = document.getElementById('acceptCookies');
+    const declineBtn = document.getElementById('declineCookies');
+    const storedConsent = localStorage.getItem('cookieConsent');
+
+    function loadAnalytics(){
+      // Inject your analytics script here AFTER consent.
+      // Example: Plausible (privacy-friendly)
+      /*
+      var s = document.createElement('script');
+      s.defer = true;
+      s.setAttribute('data-domain','yourdomain.com');
+      s.src = 'https://plausible.io/js/script.js';
+      document.head.appendChild(s);
+      */
+
+      // Example: Matomo (self-hosted, privacy mode)
+      /*
+      var _paq = window._paq = window._paq || [];
+      _paq.push(['disableCookies']); // privacy mode
+      _paq.push(['trackPageView']);
+      _paq.push(['enableLinkTracking']);
+      (function() {
+        var u="//your-matomo-domain/";
+        _paq.push(['setTrackerUrl', u+'matomo.php']);
+        _paq.push(['setSiteId', '1']);
+        var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+        g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+      })();
+      */
+    }
+
+    if (storedConsent === 'accepted') {
+      banner.style.display = 'none';
+      loadAnalytics();
+    } else if (storedConsent === 'declined') {
+      banner.style.display = 'none';
+    }
+
+    acceptBtn.addEventListener('click', () => {
+      localStorage.setItem('cookieConsent','accepted');
+      banner.style.display = 'none';
+      loadAnalytics();
+    });
+
+    declineBtn.addEventListener('click', () => {
+      localStorage.setItem('cookieConsent','declined');
+      banner.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
+```
